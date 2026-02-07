@@ -124,6 +124,14 @@ declare_mlir_dialect_python_bindings(
 declare_mlir_dialect_python_bindings(
   ADD_TO_PARENT MLIRPythonSources.Dialects
   ROOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mlir"
+  TD_FILE dialects/IConstOps.td
+  SOURCES
+    dialects/iconst.py
+  DIALECT_NAME iconst)
+
+declare_mlir_dialect_python_bindings(
+  ADD_TO_PARENT MLIRPythonSources.Dialects
+  ROOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mlir"
   TD_FILE dialects/ControlFlowOps.td
   SOURCES
     dialects/cf.py
@@ -505,6 +513,14 @@ declare_mlir_dialect_python_bindings(
 declare_mlir_dialect_python_bindings(
   ADD_TO_PARENT MLIRPythonSources.Dialects
   ROOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mlir"
+  TD_FILE dialects/TupleOps.td
+  SOURCES dialects/tuple.py
+  DIALECT_NAME tuple
+)
+
+declare_mlir_dialect_python_bindings(
+  ADD_TO_PARENT MLIRPythonSources.Dialects
+  ROOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mlir"
   TD_FILE dialects/UBOps.td
   SOURCES dialects/ub.py
   DIALECT_NAME ub
@@ -769,6 +785,32 @@ declare_mlir_python_extension(MLIRPythonExtension.Dialects.SMT.Nanobind
     MLIRCAPIIR
     MLIRCAPISMT
     MLIRCAPIExportSMTLIB
+)
+
+declare_mlir_python_extension(MLIRPythonExtension.Dialects.Tuple.Nanobind
+  MODULE_NAME _mlirDialectsTuple
+  ADD_TO_PARENT MLIRPythonSources.Dialects.tuple
+  ROOT_DIR "${PYTHON_SOURCE_DIR}"
+  SOURCES
+    DialectTuple.cpp
+  PRIVATE_LINK_LIBS
+    LLVMSupport
+  EMBED_CAPI_LINK_LIBS
+    MLIRCAPIIR
+    MLIRCAPITuple
+)
+
+declare_mlir_python_extension(MLIRPythonExtension.Dialects.IConst.Nanobind
+  MODULE_NAME _mlirDialectsIConst
+  ADD_TO_PARENT MLIRPythonSources.Dialects.iconst
+  ROOT_DIR "${PYTHON_SOURCE_DIR}"
+  SOURCES
+    DialectIConst.cpp
+  PRIVATE_LINK_LIBS
+    LLVMSupport
+  EMBED_CAPI_LINK_LIBS
+    MLIRCAPIIR
+    MLIRCAPIIConst
 )
 
 declare_mlir_python_extension(MLIRPythonExtension.SparseTensorDialectPasses

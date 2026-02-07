@@ -1,0 +1,7 @@
+set(LLVM_TARGET_DEFINITIONS TupleDialect.td)
+mlir_tablegen(TupleDialect.h.inc -gen-dialect-decls -dialect=tuple)
+mlir_tablegen(TupleDialect.cpp.inc -gen-dialect-defs -dialect=tuple)
+mlir_tablegen(TupleOps.h.inc -gen-op-decls)
+mlir_tablegen(TupleOps.cpp.inc -gen-op-defs)
+add_public_tablegen_target(MLIRTupleOpsIncGen)
+add_dependencies(mlir-headers MLIRTupleOpsIncGen)
